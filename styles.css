@@ -1,23 +1,48 @@
 * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
 body { background: #000; color: #f5f5f0; line-height: 1.6; }
-.hero { background: linear-gradient(135deg, #000, #1a1405); padding: 2rem 5% 4rem; border-bottom: 2px solid #d4af37; }
+
+/* Moving reflective gold: a gold gradient that slides across, like light moving over polished metal */
+@keyframes gold-shine {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+@keyframes emblem-glow {
+  0%, 100% { filter: drop-shadow(0 0 12px rgba(212, 175, 55, 0.55)) drop-shadow(0 0 42px rgba(212, 175, 55, 0.25)); }
+  50% { filter: drop-shadow(0 0 26px rgba(249, 224, 138, 0.85)) drop-shadow(0 0 70px rgba(212, 175, 55, 0.45)); }
+}
+.gold-text {
+  background: linear-gradient(110deg, #8a6414 0%, #d4af37 20%, #fff2b0 35%, #f9e08a 45%, #b8860b 60%, #d4af37 75%, #fff7cc 90%, #8a6414 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gold-shine 6s ease-in-out infinite;
+}
+
+.hero { background: radial-gradient(ellipse at top, #2a2003 0%, #000 60%), linear-gradient(135deg, #000, #1a1405); padding: 2rem 5% 4rem; border-bottom: 2px solid #d4af37; box-shadow: 0 0 60px rgba(212, 175, 55, 0.18); }
 .nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3rem; flex-wrap: wrap; gap: 1rem; }
-.logo { font-weight: 800; letter-spacing: 1px; color: #d4af37; }
+.logo { font-weight: 800; letter-spacing: 1px; }
 .nav-links a { color: #e5d9a8; text-decoration: none; margin-left: 1.5rem; }
+.nav-links a:hover { color: #fff2b0; text-shadow: 0 0 12px rgba(212, 175, 55, 0.8); }
 .hero-content { max-width: 720px; }
+.emblem { display: block; width: min(340px, 80vw); height: auto; margin: 0 auto 1.5rem; animation: emblem-glow 5s ease-in-out infinite; }
 .eyebrow { color: #d4af37; font-size: 0.85rem; font-weight: 700; letter-spacing: 1.5px; }
-h1 { font-size: 2.5rem; margin: 0.5rem 0 1rem; color: #fff; }
+h1 { font-size: 2.5rem; margin: 0.5rem 0 1rem; color: #fff; text-shadow: 0 0 24px rgba(212, 175, 55, 0.45); }
 .subtitle { color: #d6d6c8; font-size: 1.1rem; margin-bottom: 1.5rem; }
-.btn { display: inline-block; background: #d4af37; color: #000; padding: 0.75rem 1.5rem; border-radius: 6px; font-weight: 700; text-decoration: none; }
+.btn { display: inline-block; background: linear-gradient(110deg, #b8860b, #d4af37, #fff2b0, #d4af37, #b8860b); background-size: 200% auto; animation: gold-shine 5s ease-in-out infinite; color: #000; padding: 0.75rem 1.5rem; border-radius: 6px; font-weight: 700; text-decoration: none; box-shadow: 0 0 24px rgba(212, 175, 55, 0.55); }
+.btn:hover { box-shadow: 0 0 40px rgba(249, 224, 138, 0.85); }
 .section { padding: 4rem 5%; }
 .section.alt { background: #111; }
 .section p { max-width: 720px; margin-bottom: 1rem; }
-h2 { font-size: 1.8rem; margin-bottom: 2rem; color: #f1f5f9; }
+h2 { font-size: 1.8rem; margin-bottom: 2rem; color: #f1f5f9; text-shadow: 0 0 18px rgba(212, 175, 55, 0.35); }
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; }
 .grid.two { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
-.card { background: #1a1a1a; padding: 1.5rem; border-radius: 8px; border: 1px solid #d4af37; }
+.card { background: #1a1a1a; padding: 1.5rem; border-radius: 8px; border: 1px solid #d4af37; box-shadow: 0 0 18px rgba(212, 175, 55, 0.12); }
+.card:hover { box-shadow: 0 0 32px rgba(212, 175, 55, 0.35); border-color: #f9e08a; }
 .card h3 { color: #d4af37; margin-bottom: 0.5rem; }
 .price { font-size: 2rem; font-weight: 800; margin: 0.5rem 0; }
 .price span { font-size: 1rem; color: #c9c9b8; }
 .footer { padding: 3rem 5%; background: #000; border-top: 2px solid #d4af37; }
 .footer a { color: #d4af37; text-decoration: none; }
+.footer a:hover { color: #fff2b0; text-shadow: 0 0 12px rgba(212, 175, 55, 0.8); }
